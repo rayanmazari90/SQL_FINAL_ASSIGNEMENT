@@ -28,6 +28,16 @@
         </select>
       </div>
 
+      <!-- Order Type Selection (3NF) -->
+      <div class="form-group">
+        <label>Order Type:</label>
+        <select v-model="form.orderTypeId" required>
+          <option v-for="type in orderTypes" :key="type.ORDER_TYPE_ID" :value="type.ORDER_TYPE_ID">
+            {{ type.ORDER_TYPE_NAME }}
+          </option>
+        </select>
+      </div>
+
       <!-- Menu Items -->
       <div class="form-section">
         <h4>Order Items</h4>
@@ -125,6 +135,7 @@ export default {
     const menuItems = ref([])
     const paymentTypes = ref([])
     const cardTypes = ref([])
+    const orderTypes = ref([])  // 3NF
 
     const form = ref({
       storeId: '',
@@ -132,6 +143,7 @@ export default {
       currencyId: 1,
       paymentTypeId: '',
       cardTypeId: '',
+      orderTypeId: 1,  // 3NF: Default to DINE_IN
       items: [
         { menuItemId: '', priceId: '', quantity: 1, unitPrice: 0 }
       ]
@@ -165,6 +177,7 @@ export default {
         customers.value = lookupData.data.data.customers
         paymentTypes.value = lookupData.data.data.paymentTypes
         cardTypes.value = lookupData.data.data.cardTypes
+        orderTypes.value = lookupData.data.data.orderTypes || []  // 3NF
         menuItems.value = menuData.data.data
 
       } catch (err) {
@@ -221,6 +234,7 @@ export default {
           currencyId: 1,
           paymentTypeId: parseInt(form.value.paymentTypeId),
           cardTypeId: form.value.cardTypeId ? parseInt(form.value.cardTypeId) : null,
+          orderTypeId: parseInt(form.value.orderTypeId),  // 3NF
           items: form.value.items.map(item => ({
             menuItemId: parseInt(item.menuItemId),
             priceId: parseInt(item.priceId),
@@ -265,6 +279,7 @@ export default {
       menuItems,
       paymentTypes,
       cardTypes,
+      orderTypes,  // 3NF
       form,
       showCardType,
       subtotal,

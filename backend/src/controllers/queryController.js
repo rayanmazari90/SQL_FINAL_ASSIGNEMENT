@@ -54,13 +54,14 @@ const QUERIES = {
     description: 'Average ticket value and related statistics',
     sql: `
       SELECT 
-        COUNT(TICKET_ID) AS 'Total Tickets',
-        ROUND(MIN(TOTAL_ORDER), 2) AS 'Min Amount',
-        ROUND(AVG(TOTAL_ORDER), 2) AS 'Avg Amount',
-        ROUND(MAX(TOTAL_ORDER), 2) AS 'Max Amount',
-        ROUND(SUM(TOTAL_ORDER), 2) AS 'Total Revenue'
-      FROM TICKET
-      WHERE STATUS = 'COMPLETED'
+        COUNT(t.TICKET_ID) AS 'Total Tickets',
+        ROUND(MIN(t.TOTAL_ORDER), 2) AS 'Min Amount',
+        ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Avg Amount',
+        ROUND(MAX(t.TOTAL_ORDER), 2) AS 'Max Amount',
+        ROUND(SUM(t.TOTAL_ORDER), 2) AS 'Total Revenue'
+      FROM TICKET t
+      JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+      WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
     `
   },
   q4: {
@@ -74,9 +75,10 @@ const QUERIES = {
         ROUND(SUM(ti.QUANTITY * (pr.SALE_PRICE - pr.COST)), 2) AS 'Profit',
         ROUND((SUM(ti.QUANTITY * (pr.SALE_PRICE - pr.COST)) / SUM(t.TOTAL_ORDER)) * 100, 2) AS 'Margin %'
       FROM TICKET t
+      JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
       JOIN TICKET_ITEM ti ON t.TICKET_ID = ti.TICKET_ID
       JOIN PRICE pr ON ti.PRICE_ID = pr.PRICE_ID
-      WHERE t.STATUS = 'COMPLETED'
+      WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
         AND t.TICKET_DATE BETWEEN '2023-12-01' AND '2024-11-30'
       GROUP BY DATE_FORMAT(t.TICKET_DATE, '%Y-%m')
       ORDER BY DATE_FORMAT(t.TICKET_DATE, '%Y-%m')
@@ -96,9 +98,10 @@ const QUERIES = {
         ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Avg Order',
         ROUND(SUM(t.TOTAL_ORDER) / COUNT(DISTINCT c.CUSTOMER_ID), 2) AS 'Revenue/Customer'
       FROM TICKET t
+      JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
       JOIN CUSTOMER c ON t.CUSTOMER_ID = c.CUSTOMER_ID
       JOIN ZIPCODE z ON c.ZIPCODE_ID = z.ZIPCODE_ID
-      WHERE t.STATUS = 'COMPLETED'
+      WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
       GROUP BY z.ZIPCODE_ID, z.ZIPCODE, z.CITY, z.STATE_CODE
       ORDER BY SUM(t.TOTAL_ORDER) DESC
     `

@@ -64,9 +64,12 @@ export default {
     })
 
     const loadAllTableSchemas = async () => {
+      // 3NF compliant - 15 tables
       const tableNames = [
-        'CURRENCY', 'PAYMENT_TYPE', 'CARD_TYPE', 'CATEGORY', 'ZIPCODE',
-        'STORE', 'CUSTOMER', 'MENU_ITEM', 'PRICE', 'TICKET', 'TICKET_ITEM', 'PAYMENT'
+        'CURRENCY', 'PAYMENT_TYPE', 'CARD_TYPE', 'CATEGORY', 
+        'ORDER_TYPE', 'ORDER_STATUS', 'PAYMENT_STATUS',  // 3NF lookup tables
+        'ZIPCODE', 'STORE', 'CUSTOMER', 'MENU_ITEM', 'PRICE', 
+        'TICKET', 'TICKET_ITEM', 'PAYMENT'
       ]
       
       const promises = tableNames.map(async (table) => {

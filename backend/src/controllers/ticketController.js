@@ -24,7 +24,9 @@ exports.createTicket = async (req, res) => {
       items, // Array of { menuItemId, priceId, quantity, unitPrice }
       paymentTypeId,
       cardTypeId,
-      currencyId = 1 // Default to USD
+      currencyId = 1, // Default to USD
+      orderTypeId = 1, // Default to DINE_IN (3NF)
+      orderStatusId = 2 // Default to COMPLETED (3NF)
     } = req.body;
 
     // Validate required fields
@@ -43,19 +45,19 @@ exports.createTicket = async (req, res) => {
     // Generate ticket number
     const ticketNumber = `TKT-${new Date().getFullYear()}-${String(Date.now()).slice(-8)}`;
 
-    // 1. Insert TICKET
+    // 1. Insert TICKET (3NF: using FK IDs for ORDER_TYPE and ORDER_STATUS)
     const ticketSql = `
       INSERT INTO TICKET 
-      (TICKET_NUMBER, TICKET_DATE, STORE_ID, CUSTOMER_ID, SUBTOTAL, TAX_AMOUNT, TOTAL_ORDER, CURRENCY_ID, ORDER_TYPE, STATUS)
-      VALUES (?, NOW(), ?, ?, ?, ?, ?, ?, 'DINE_IN', 'COMPLETED')
+      (TICKET_NUMBER, TICKET_DATE, STORE_ID, CUSTOMER_ID, SUBTOTAL, TAX_AMOUNT, TOTAL_ORDER, CURRENCY_ID, ORDER_TYPE_ID, ORDER_STATUS_ID)
+      VALUES (?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?)
     `;
-    const ticketParams = [ticketNumber, storeId, customerId || null, subtotal, taxAmount, totalOrder, currencyId];
+    const ticketParams = [ticketNumber, storeId, customerId || null, subtotal, taxAmount, totalOrder, currencyId, orderTypeId, orderStatusId];
     const [ticketResult] = await connection.execute(ticketSql, ticketParams);
     const ticketId = ticketResult.insertId;
 
     sqlLog.push(
-      `INSERT INTO TICKET (TICKET_NUMBER, TICKET_DATE, STORE_ID, CUSTOMER_ID, SUBTOTAL, TAX_AMOUNT, TOTAL_ORDER, CURRENCY_ID, ORDER_TYPE, STATUS) ` +
-      `VALUES ('${ticketNumber}', NOW(), ${storeId}, ${customerId || 'NULL'}, ${subtotal.toFixed(2)}, ${taxAmount.toFixed(2)}, ${totalOrder.toFixed(2)}, ${currencyId}, 'DINE_IN', 'COMPLETED');`
+      `INSERT INTO TICKET (TICKET_NUMBER, TICKET_DATE, STORE_ID, CUSTOMER_ID, SUBTOTAL, TAX_AMOUNT, TOTAL_ORDER, CURRENCY_ID, ORDER_TYPE_ID, ORDER_STATUS_ID) ` +
+      `VALUES ('${ticketNumber}', NOW(), ${storeId}, ${customerId || 'NULL'}, ${subtotal.toFixed(2)}, ${taxAmount.toFixed(2)}, ${totalOrder.toFixed(2)}, ${currencyId}, ${orderTypeId}, ${orderStatusId});`
     );
 
     // 2. Insert TICKET_ITEM entries
@@ -78,18 +80,19 @@ exports.createTicket = async (req, res) => {
       );
     }
 
-    // 3. Insert PAYMENT
+    // 3. Insert PAYMENT (3NF: using FK ID for PAYMENT_STATUS)
+    const paymentStatusId = 1; // APPROVED
     const paymentSql = `
       INSERT INTO PAYMENT 
-      (TICKET_ID, PAYMENT_TYPE_ID, CARD_TYPE_ID, AMOUNT, CURRENCY_ID, PAYMENT_DATE, PAYMENT_STATUS)
-      VALUES (?, ?, ?, ?, ?, NOW(), 'APPROVED')
+      (TICKET_ID, PAYMENT_TYPE_ID, CARD_TYPE_ID, AMOUNT, CURRENCY_ID, PAYMENT_DATE, PAYMENT_STATUS_ID)
+      VALUES (?, ?, ?, ?, ?, NOW(), ?)
     `;
-    const paymentParams = [ticketId, paymentTypeId, cardTypeId || null, totalOrder, currencyId];
+    const paymentParams = [ticketId, paymentTypeId, cardTypeId || null, totalOrder, currencyId, paymentStatusId];
     await connection.execute(paymentSql, paymentParams);
 
     sqlLog.push(
-      `INSERT INTO PAYMENT (TICKET_ID, PAYMENT_TYPE_ID, CARD_TYPE_ID, AMOUNT, CURRENCY_ID, PAYMENT_DATE, PAYMENT_STATUS) ` +
-      `VALUES (${ticketId}, ${paymentTypeId}, ${cardTypeId || 'NULL'}, ${totalOrder.toFixed(2)}, ${currencyId}, NOW(), 'APPROVED');`
+      `INSERT INTO PAYMENT (TICKET_ID, PAYMENT_TYPE_ID, CARD_TYPE_ID, AMOUNT, CURRENCY_ID, PAYMENT_DATE, PAYMENT_STATUS_ID) ` +
+      `VALUES (${ticketId}, ${paymentTypeId}, ${cardTypeId || 'NULL'}, ${totalOrder.toFixed(2)}, ${currencyId}, NOW(), ${paymentStatusId});`
     );
 
     // Commit transaction

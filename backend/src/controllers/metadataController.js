@@ -10,11 +10,15 @@ const { promisePool } = require('../config/database');
  */
 exports.getTableCounts = async (req, res) => {
   try {
+    // 3NF compliant - 15 tables
     const tables = [
       'CURRENCY',
       'PAYMENT_TYPE',
       'CARD_TYPE',
       'CATEGORY',
+      'ORDER_TYPE',      // 3NF: Order type lookup
+      'ORDER_STATUS',    // 3NF: Order status lookup
+      'PAYMENT_STATUS',  // 3NF: Payment status lookup
       'ZIPCODE',
       'STORE',
       'CUSTOMER',
@@ -54,18 +58,26 @@ exports.getTableCounts = async (req, res) => {
  */
 exports.getERDStructure = async (req, res) => {
   try {
-    // Define the ERD structure
+    // Define the ERD structure (3NF compliant - 15 tables)
     const erdStructure = {
       nodes: [
+        // Lookup tables
         { id: 'CURRENCY', label: 'CURRENCY', type: 'lookup', color: '#E8F4F8' },
         { id: 'PAYMENT_TYPE', label: 'PAYMENT_TYPE', type: 'lookup', color: '#E8F4F8' },
         { id: 'CARD_TYPE', label: 'CARD_TYPE', type: 'lookup', color: '#E8F4F8' },
         { id: 'CATEGORY', label: 'CATEGORY', type: 'lookup', color: '#E8F4F8' },
+        { id: 'ORDER_TYPE', label: 'ORDER_TYPE', type: 'lookup', color: '#E8F4F8' },       // 3NF
+        { id: 'ORDER_STATUS', label: 'ORDER_STATUS', type: 'lookup', color: '#E8F4F8' },   // 3NF
+        { id: 'PAYMENT_STATUS', label: 'PAYMENT_STATUS', type: 'lookup', color: '#E8F4F8' }, // 3NF
+        // Geographic
         { id: 'ZIPCODE', label: 'ZIPCODE', type: 'geographic', color: '#FFF3E0' },
+        // Entities
         { id: 'STORE', label: 'STORE', type: 'entity', color: '#E8EAF6' },
         { id: 'CUSTOMER', label: 'CUSTOMER', type: 'entity', color: '#E8EAF6' },
+        // Products
         { id: 'MENU_ITEM', label: 'MENU_ITEM', type: 'product', color: '#F3E5F5' },
         { id: 'PRICE', label: 'PRICE', type: 'product', color: '#F3E5F5' },
+        // Transactions
         { id: 'TICKET', label: 'TICKET', type: 'transaction', color: '#E0F2F1' },
         { id: 'TICKET_ITEM', label: 'TICKET_ITEM', type: 'transaction', color: '#E0F2F1' },
         { id: 'PAYMENT', label: 'PAYMENT', type: 'transaction', color: '#E0F2F1' }
@@ -79,13 +91,16 @@ exports.getERDStructure = async (req, res) => {
         { from: 'STORE', to: 'TICKET', label: '1:N' },
         { from: 'CUSTOMER', to: 'TICKET', label: '1:N' },
         { from: 'CURRENCY', to: 'TICKET', label: '1:N' },
+        { from: 'ORDER_TYPE', to: 'TICKET', label: '1:N' },     // 3NF
+        { from: 'ORDER_STATUS', to: 'TICKET', label: '1:N' },   // 3NF
         { from: 'TICKET', to: 'TICKET_ITEM', label: '1:N' },
         { from: 'MENU_ITEM', to: 'TICKET_ITEM', label: '1:N' },
         { from: 'PRICE', to: 'TICKET_ITEM', label: '1:N' },
         { from: 'TICKET', to: 'PAYMENT', label: '1:N' },
         { from: 'PAYMENT_TYPE', to: 'PAYMENT', label: '1:N' },
         { from: 'CARD_TYPE', to: 'PAYMENT', label: '1:N' },
-        { from: 'CURRENCY', to: 'PAYMENT', label: '1:N' }
+        { from: 'CURRENCY', to: 'PAYMENT', label: '1:N' },
+        { from: 'PAYMENT_STATUS', to: 'PAYMENT', label: '1:N' } // 3NF
       ]
     };
 
@@ -125,10 +140,13 @@ exports.getDatabaseStats = async (req, res) => {
       'SELECT COUNT(*) as totalTickets FROM TICKET'
     );
 
-    // Total revenue
-    const [[{ totalRevenue }]] = await promisePool.query(
-      'SELECT SUM(TOTAL_ORDER) as totalRevenue FROM TICKET WHERE STATUS = "COMPLETED"'
-    );
+    // Total revenue (3NF: JOIN with ORDER_STATUS)
+    const [[{ totalRevenue }]] = await promisePool.query(`
+      SELECT SUM(t.TOTAL_ORDER) as totalRevenue 
+      FROM TICKET t
+      JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+      WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
+    `);
 
     // Total customers
     const [[{ totalCustomers }]] = await promisePool.query(
@@ -140,10 +158,13 @@ exports.getDatabaseStats = async (req, res) => {
       'SELECT COUNT(*) as totalMenuItems FROM MENU_ITEM WHERE IS_ACTIVE = TRUE'
     );
 
-    // Average ticket value
-    const [[{ avgTicketValue }]] = await promisePool.query(
-      'SELECT AVG(TOTAL_ORDER) as avgTicketValue FROM TICKET WHERE STATUS = "COMPLETED"'
-    );
+    // Average ticket value (3NF: JOIN with ORDER_STATUS)
+    const [[{ avgTicketValue }]] = await promisePool.query(`
+      SELECT AVG(t.TOTAL_ORDER) as avgTicketValue 
+      FROM TICKET t
+      JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+      WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
+    `);
 
     // Most popular payment method
     const [[popularPayment]] = await promisePool.query(`
@@ -221,6 +242,10 @@ exports.getLookupData = async (req, res) => {
     const [stores] = await promisePool.query('SELECT * FROM STORE WHERE IS_ACTIVE = TRUE');
     const [customers] = await promisePool.query('SELECT CUSTOMER_ID, FIRST_NAME, LAST_NAME, EMAIL FROM CUSTOMER LIMIT 100');
     const [currencies] = await promisePool.query('SELECT * FROM CURRENCY');
+    // 3NF: New lookup tables
+    const [orderTypes] = await promisePool.query('SELECT * FROM ORDER_TYPE');
+    const [orderStatuses] = await promisePool.query('SELECT * FROM ORDER_STATUS');
+    const [paymentStatuses] = await promisePool.query('SELECT * FROM PAYMENT_STATUS');
 
     res.json({
       success: true,
@@ -229,7 +254,10 @@ exports.getLookupData = async (req, res) => {
         cardTypes,
         stores,
         customers,
-        currencies
+        currencies,
+        orderTypes,        // 3NF
+        orderStatuses,     // 3NF
+        paymentStatuses    // 3NF
       }
     });
 

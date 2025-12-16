@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FINAL_DELIVERABLE</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="fast-food-restaurant-operational-database">Fast-Food Restaurant
+Operational Database</h1>
+<h2 id="sql-based-data-architectures---final-project">SQL-Based Data
+Architectures - Final Project</h2>
+<hr />
+<p><strong>Course:</strong> SQL-Based Data Architectures<br />
+<strong>Database Name:</strong> FASTFOOD_OP<br />
+<strong>Submission Date:</strong> December 16, 2025<br />
+<strong>Group:</strong> 3</p>
+<h3 id="team-members">Team Members</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rayane Boumediene Mazari</td>
+</tr>
+<tr>
+<td>Blanca Múgica Álvarez-Garcillán</td>
+</tr>
+<tr>
+<td>Fouad Al Khadra</td>
+</tr>
+<tr>
+<td>Diego Alfaro Gomez</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="table-of-contents">Table of Contents</h1>
+<ol type="1">
+<li><a href="#1-entity-relationship-diagram-erd">Entity Relationship
+Diagram (ERD)</a></li>
+<li><a href="#2-ddl---data-definition-language">DDL - Data Definition
+Language</a></li>
+<li><a href="#3-dml---data-manipulation-language">DML - Data
+Manipulation Language</a></li>
+<li><a href="#4-model-explanation">Model Explanation</a></li>
+<li><a href="#5-sql-queries-and-answers">SQL Queries and
+Answers</a></li>
+<li><a href="#6-bonus-web-platform">Bonus: Web Platform</a></li>
+<li><a href="#7-bonus-additional-analysis">Bonus: Additional
+Analysis</a></li>
+</ol>
+<hr />
+<h1 id="entity-relationship-diagram-erd">1. Entity Relationship Diagram
+(ERD)</h1>
+<h2 id="mysql-workbench-file-mandatory">1.1 MySQL Workbench File
+(Mandatory)</h2>
+<p><strong>File:</strong> <code>fastfood_op.mwb</code></p>
+<p><strong>Download Link:</strong> <a
+href="https://drive.google.com/file/d/1tv6eUY0n9bjxWdmeRdrdl8C0wonqiQV8/view?usp=sharing">fastfood_op.mwb
+on Google Drive</a></p>
+<p>✅ ERD file created via MySQL Workbench Reverse Engineering with all
+15 tables and relationships.</p>
+<hr />
+<h2 id="database-schema-overview">1.2 Database Schema Overview</h2>
+<p>Our database consists of <strong>15 tables</strong> organized into 5
+categories:</p>
+<h3 id="lookup-tables-7-tables">Lookup Tables (7 tables)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CURRENCY</td>
+<td>Currency types (USD, EUR, CAD)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>PAYMENT_TYPE</td>
+<td>Payment methods (Cash, Credit Card)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CARD_TYPE</td>
+<td>Card brands (Visa, MasterCard, Amex, Discover)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>CATEGORY</td>
+<td>Menu categories (Burgers, Sides, Drinks, etc.)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>ORDER_TYPE</td>
+<td>Order types (DINE_IN, TAKEOUT, DELIVERY)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>ORDER_STATUS</td>
+<td>Order status (PENDING, COMPLETED, CANCELLED)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>PAYMENT_STATUS</td>
+<td>Payment status (APPROVED, DECLINED, PENDING)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="geographic-data-1-table">Geographic Data (1 table)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZIPCODE</td>
+<td>ZIP codes with city and state</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="entity-tables-2-tables">Entity Tables (2 tables)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STORE</td>
+<td>Restaurant locations</td>
+<td>5</td>
+</tr>
+<tr>
+<td>CUSTOMER</td>
+<td>Customer records</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="product-tables-2-tables">Product Tables (2 tables)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MENU_ITEM</td>
+<td>Food and drink items</td>
+<td>22</td>
+</tr>
+<tr>
+<td>PRICE</td>
+<td>Pricing with cost and sale price</td>
+<td>22</td>
+</tr>
+</tbody>
+</table>
+<h3 id="transaction-tables-3-tables">Transaction Tables (3 tables)</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TICKET</td>
+<td>Orders/purchases</td>
+<td>81</td>
+</tr>
+<tr>
+<td>TICKET_ITEM</td>
+<td>Line items per order</td>
+<td>280+</td>
+</tr>
+<tr>
+<td>PAYMENT</td>
+<td>Payment transactions</td>
+<td>81</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="relationships-18-foreign-keys">1.4 Relationships (18 Foreign
+Keys)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Parent Table</th>
+<th>Child Table</th>
+<th>FK Column</th>
+<th>Cardinality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CURRENCY</td>
+<td>PRICE</td>
+<td>CURRENCY_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CURRENCY</td>
+<td>TICKET</td>
+<td>CURRENCY_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CURRENCY</td>
+<td>PAYMENT</td>
+<td>CURRENCY_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PAYMENT_TYPE</td>
+<td>PAYMENT</td>
+<td>PAYMENT_TYPE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CARD_TYPE</td>
+<td>PAYMENT</td>
+<td>CARD_TYPE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PAYMENT_STATUS</td>
+<td>PAYMENT</td>
+<td>PAYMENT_STATUS_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CATEGORY</td>
+<td>MENU_ITEM</td>
+<td>CATEGORY_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ORDER_TYPE</td>
+<td>TICKET</td>
+<td>ORDER_TYPE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ORDER_STATUS</td>
+<td>TICKET</td>
+<td>ORDER_STATUS_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ZIPCODE</td>
+<td>STORE</td>
+<td>ZIPCODE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ZIPCODE</td>
+<td>CUSTOMER</td>
+<td>ZIPCODE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>12</td>
+<td>STORE</td>
+<td>TICKET</td>
+<td>STORE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CUSTOMER</td>
+<td>TICKET</td>
+<td>CUSTOMER_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MENU_ITEM</td>
+<td>PRICE</td>
+<td>MENU_ITEM_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MENU_ITEM</td>
+<td>TICKET_ITEM</td>
+<td>MENU_ITEM_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PRICE</td>
+<td>TICKET_ITEM</td>
+<td>PRICE_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>17</td>
+<td>TICKET</td>
+<td>TICKET_ITEM</td>
+<td>TICKET_ID</td>
+<td>1:N</td>
+</tr>
+<tr>
+<td>18</td>
+<td>TICKET</td>
+<td>PAYMENT</td>
+<td>TICKET_ID</td>
+<td>1:N</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="ddl---data-definition-language">2. DDL - Data Definition
+Language</h1>
+<p><strong>Full DDL File:</strong>
+<code>ddl_3nf_compliant.sql</code></p>
+<p>Below are the CREATE TABLE statements for all 15 tables:</p>
+<h2 id="lookup-tables">2.1 Lookup Tables</h2>
+<h3 id="currency">CURRENCY</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> CURRENCY (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    CURRENCY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    CURRENCY_CODE <span class="dt">CHAR</span>(<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    CURRENCY_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    SYMBOL <span class="dt">VARCHAR</span>(<span class="dv">5</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (CURRENCY_ID),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_CURRENCY_CODE (CURRENCY_CODE)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Currency types (USD, EUR, etc.)&#39;</span>;</span></code></pre></div>
+<h3 id="payment_type">PAYMENT_TYPE</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> PAYMENT_TYPE (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    PAYMENT_TYPE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    PAYMENT_TYPE_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    PAYMENT_TYPE_DESC <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (PAYMENT_TYPE_ID),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_PAYMENT_TYPE_NAME (PAYMENT_TYPE_NAME)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Payment types: Cash, Credit Card, etc.&#39;</span>;</span></code></pre></div>
+<h3 id="card_type">CARD_TYPE</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> CARD_TYPE (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    CARD_TYPE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    CARD_TYPE_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    CARD_TYPE_CODE <span class="dt">VARCHAR</span>(<span class="dv">10</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (CARD_TYPE_ID),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_CARD_TYPE_NAME (CARD_TYPE_NAME)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Credit card types: Visa, MasterCard, Amex, etc.&#39;</span>;</span></code></pre></div>
+<h3 id="category">CATEGORY</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">CATEGORY</span> (</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    CATEGORY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    CATEGORY_NAME <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    CATEGORY_DESC <span class="dt">VARCHAR</span>(<span class="dv">255</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    DISPLAY_ORDER <span class="dt">INT</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (CATEGORY_ID),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_CATEGORY_NAME (CATEGORY_NAME)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Menu item categories: Burgers, Sides, Drinks, Desserts, etc.&#39;</span>;</span></code></pre></div>
+<h3 id="order_type-3nf---normalized-from-ticket">ORDER_TYPE (3NF -
+Normalized from TICKET)</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ORDER_TYPE (</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    ORDER_TYPE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    ORDER_TYPE_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    ORDER_TYPE_DESC <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (ORDER_TYPE_ID),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_ORDER_TYPE_NAME (ORDER_TYPE_NAME)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Order types: DINE_IN, TAKEOUT, DELIVERY - 3NF lookup table&#39;</span>;</span></code></pre></div>
+<h3 id="order_status-3nf---normalized-from-ticket">ORDER_STATUS (3NF -
+Normalized from TICKET)</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ORDER_STATUS (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    ORDER_STATUS_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    ORDER_STATUS_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    ORDER_STATUS_DESC <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (ORDER_STATUS_ID),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_ORDER_STATUS_NAME (ORDER_STATUS_NAME)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Order statuses: PENDING, COMPLETED, CANCELLED - 3NF lookup table&#39;</span>;</span></code></pre></div>
+<h3 id="payment_status-3nf---normalized-from-payment">PAYMENT_STATUS
+(3NF - Normalized from PAYMENT)</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> PAYMENT_STATUS (</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    PAYMENT_STATUS_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    PAYMENT_STATUS_NAME <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    PAYMENT_STATUS_DESC <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (PAYMENT_STATUS_ID),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_PAYMENT_STATUS_NAME (PAYMENT_STATUS_NAME)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Payment statuses: APPROVED, DECLINED, PENDING - 3NF lookup table&#39;</span>;</span></code></pre></div>
+<hr />
+<h2 id="geographic-data">2.2 Geographic Data</h2>
+<h3 id="zipcode">ZIPCODE</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ZIPCODE (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ZIPCODE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ZIPCODE <span class="dt">VARCHAR</span>(<span class="dv">10</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    CITY <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    STATE_CODE <span class="dt">CHAR</span>(<span class="dv">2</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    COUNTRY_CODE <span class="dt">CHAR</span>(<span class="dv">2</span>) <span class="kw">DEFAULT</span> <span class="st">&#39;US&#39;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (ZIPCODE_ID),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_ZIPCODE (ZIPCODE, COUNTRY_CODE),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_CITY (CITY)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;ZIP/Postal codes for geographic analysis&#39;</span>;</span></code></pre></div>
+<hr />
+<h2 id="entity-tables">2.3 Entity Tables</h2>
+<h3 id="store">STORE</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="kw">STORE</span> (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    STORE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    STORE_NAME <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    STORE_NUMBER <span class="dt">VARCHAR</span>(<span class="dv">20</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ADDRESS_LINE1 <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    ADDRESS_LINE2 <span class="dt">VARCHAR</span>(<span class="dv">200</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    ZIPCODE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    PHONE <span class="dt">VARCHAR</span>(<span class="dv">20</span>),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    OPEN_DATE <span class="dt">DATE</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    IS_ACTIVE <span class="dt">BOOLEAN</span> <span class="kw">DEFAULT</span> <span class="kw">TRUE</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (STORE_ID),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_STORE_NUMBER (STORE_NUMBER),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_STORE_ZIPCODE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (ZIPCODE_ID) </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> ZIPCODE(ZIPCODE_ID)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Restaurant store locations&#39;</span>;</span></code></pre></div>
+<h3 id="customer">CUSTOMER</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> CUSTOMER (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    CUSTOMER_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    FIRST_NAME <span class="dt">VARCHAR</span>(<span class="dv">100</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    LAST_NAME <span class="dt">VARCHAR</span>(<span class="dv">100</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    EMAIL <span class="dt">VARCHAR</span>(<span class="dv">150</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    PHONE <span class="dt">VARCHAR</span>(<span class="dv">20</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    ZIPCODE_ID <span class="dt">INT</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    REGISTRATION_DATE <span class="dt">DATE</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (CUSTOMER_ID),</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_EMAIL (EMAIL),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_PHONE (PHONE),</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_CUSTOMER_ZIPCODE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (ZIPCODE_ID) </span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> ZIPCODE(ZIPCODE_ID)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Customer records&#39;</span>;</span></code></pre></div>
+<hr />
+<h2 id="product-tables">2.4 Product Tables</h2>
+<h3 id="menu_item">MENU_ITEM</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> MENU_ITEM (</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    MENU_ITEM_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    MENU_ITEM_NAME <span class="dt">VARCHAR</span>(<span class="dv">200</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    MENU_ITEM_DESC <span class="dt">VARCHAR</span>(<span class="dv">500</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    CATEGORY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    SKU <span class="dt">VARCHAR</span>(<span class="dv">50</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    IS_ACTIVE <span class="dt">BOOLEAN</span> <span class="kw">DEFAULT</span> <span class="kw">TRUE</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    CREATED_DATE <span class="dt">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (MENU_ITEM_ID),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_SKU (SKU),</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_MENU_ITEM_NAME (MENU_ITEM_NAME),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_MENU_ITEM_CATEGORY <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CATEGORY_ID) </span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> <span class="kw">CATEGORY</span>(CATEGORY_ID)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Menu items (dishes/products)&#39;</span>;</span></code></pre></div>
+<h3 id="price">PRICE</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> PRICE (</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    PRICE_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    MENU_ITEM_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">COST</span> <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    SALE_PRICE <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    TAX_RATE <span class="dt">DECIMAL</span>(<span class="dv">5</span>,<span class="dv">4</span>) <span class="kw">DEFAULT</span> <span class="fl">0.0000</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    PROMO_PRICE <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    CURRENCY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    EFFECTIVE_DATE <span class="dt">DATE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    END_DATE <span class="dt">DATE</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    IS_CURRENT <span class="dt">BOOLEAN</span> <span class="kw">DEFAULT</span> <span class="kw">TRUE</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (PRICE_ID),</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_MENU_ITEM_CURRENT (MENU_ITEM_ID, IS_CURRENT),</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_EFFECTIVE_DATE (EFFECTIVE_DATE),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PRICE_MENU_ITEM <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (MENU_ITEM_ID) </span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> MENU_ITEM(MENU_ITEM_ID),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PRICE_CURRENCY <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CURRENCY_ID) </span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> CURRENCY(CURRENCY_ID),</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_COST_POSITIVE <span class="kw">CHECK</span> (<span class="kw">COST</span> <span class="op">&gt;=</span> <span class="dv">0</span>),</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_SALE_PRICE_POSITIVE <span class="kw">CHECK</span> (SALE_PRICE <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Menu item pricing (cost, sale price, taxes)&#39;</span>;</span></code></pre></div>
+<hr />
+<h2 id="transaction-tables">2.5 Transaction Tables</h2>
+<h3 id="ticket">TICKET</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> TICKET (</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    TICKET_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    TICKET_NUMBER <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    TICKET_DATE <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    STORE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    CUSTOMER_ID BIGINT,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    SUBTOTAL <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    TAX_AMOUNT <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    TOTAL_ORDER <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fl">0.00</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    CURRENCY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    ORDER_TYPE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    ORDER_STATUS_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (TICKET_ID),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNIQUE</span> <span class="kw">KEY</span> UK_TICKET_NUMBER (TICKET_NUMBER),</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_TICKET_DATE (TICKET_DATE),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_CUSTOMER (CUSTOMER_ID),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_STORE (STORE_ID),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_STORE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (STORE_ID) </span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> <span class="kw">STORE</span>(STORE_ID),</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_CUSTOMER <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CUSTOMER_ID) </span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> CUSTOMER(CUSTOMER_ID),</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_CURRENCY <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CURRENCY_ID) </span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> CURRENCY(CURRENCY_ID),</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_ORDER_TYPE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (ORDER_TYPE_ID) </span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> ORDER_TYPE(ORDER_TYPE_ID),</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_ORDER_STATUS <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (ORDER_STATUS_ID) </span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> ORDER_STATUS(ORDER_STATUS_ID),</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_TOTAL_POSITIVE <span class="kw">CHECK</span> (TOTAL_ORDER <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Ticket/Order records (3NF compliant)&#39;</span>;</span></code></pre></div>
+<h3 id="ticket_item">TICKET_ITEM</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> TICKET_ITEM (</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    TICKET_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    NUMSEQ <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    MENU_ITEM_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    PRICE_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    QUANTITY <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="dv">1</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    UNIT_PRICE <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    LINE_TOTAL <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    NOTES <span class="dt">VARCHAR</span>(<span class="dv">255</span>),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (TICKET_ID, NUMSEQ),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_MENU_ITEM (MENU_ITEM_ID),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_ITEM_TICKET <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (TICKET_ID) </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> TICKET(TICKET_ID),</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_ITEM_MENU_ITEM <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (MENU_ITEM_ID) </span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> MENU_ITEM(MENU_ITEM_ID),</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_TICKET_ITEM_PRICE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (PRICE_ID) </span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> PRICE(PRICE_ID),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_QUANTITY_POSITIVE <span class="kw">CHECK</span> (QUANTITY <span class="op">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_LINE_TOTAL_POSITIVE <span class="kw">CHECK</span> (LINE_TOTAL <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Line items for each ticket (dishes ordered)&#39;</span>;</span></code></pre></div>
+<h3 id="payment">PAYMENT</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> PAYMENT (</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    PAYMENT_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    TICKET_ID BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    PAYMENT_TYPE_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    CARD_TYPE_ID <span class="dt">INT</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    AMOUNT <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    CURRENCY_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    PAYMENT_DATE <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    CARD_LAST_FOUR <span class="dt">VARCHAR</span>(<span class="dv">4</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    AUTHORIZATION_CODE <span class="dt">VARCHAR</span>(<span class="dv">50</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    PAYMENT_STATUS_ID <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (PAYMENT_ID),</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_TICKET (TICKET_ID),</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">INDEX</span> IDX_PAYMENT_DATE (PAYMENT_DATE),</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PAYMENT_TICKET <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (TICKET_ID) </span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> TICKET(TICKET_ID),</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PAYMENT_TYPE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (PAYMENT_TYPE_ID) </span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> PAYMENT_TYPE(PAYMENT_TYPE_ID),</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PAYMENT_CARD_TYPE <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CARD_TYPE_ID) </span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> CARD_TYPE(CARD_TYPE_ID),</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PAYMENT_CURRENCY <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (CURRENCY_ID) </span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> CURRENCY(CURRENCY_ID),</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> FK_PAYMENT_STATUS <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (PAYMENT_STATUS_ID) </span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> PAYMENT_STATUS(PAYMENT_STATUS_ID),</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> CHK_AMOUNT_POSITIVE <span class="kw">CHECK</span> (AMOUNT <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMENT</span><span class="op">=</span><span class="st">&#39;Payment transactions (3NF compliant)&#39;</span>;</span></code></pre></div>
+<hr />
+<h1 id="dml---data-manipulation-language">3. DML - Data Manipulation
+Language</h1>
+<p><strong>Full DML File:</strong>
+<code>dml_3nf_compliant.sql</code></p>
+<p>Below are sample INSERT statements for all 15 tables:</p>
+<h2 id="lookup-tables-1">3.1 Lookup Tables</h2>
+<h3 id="currency-3-rows">CURRENCY (3 rows)</h3>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> CURRENCY (CURRENCY_CODE, CURRENCY_NAME, SYMBOL) <span class="kw">VALUES</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;USD&#39;</span>, <span class="st">&#39;US Dollar&#39;</span>, <span class="st">&#39;$&#39;</span>),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;EUR&#39;</span>, <span class="st">&#39;Euro&#39;</span>, <span class="st">&#39;€&#39;</span>),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;CAD&#39;</span>, <span class="st">&#39;Canadian Dollar&#39;</span>, <span class="st">&#39;C$&#39;</span>);</span></code></pre></div>
+<h3 id="payment_type-3-rows">PAYMENT_TYPE (3 rows)</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> PAYMENT_TYPE (PAYMENT_TYPE_NAME, PAYMENT_TYPE_DESC) <span class="kw">VALUES</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Cash&#39;</span>, <span class="st">&#39;Cash payment&#39;</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Credit Card&#39;</span>, <span class="st">&#39;Credit/Debit card payment&#39;</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Digital Wallet&#39;</span>, <span class="st">&#39;Mobile payment wallet&#39;</span>);</span></code></pre></div>
+<h3 id="card_type-4-rows">CARD_TYPE (4 rows)</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> CARD_TYPE (CARD_TYPE_NAME, CARD_TYPE_CODE) <span class="kw">VALUES</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Visa&#39;</span>, <span class="st">&#39;VISA&#39;</span>),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;MasterCard&#39;</span>, <span class="st">&#39;MC&#39;</span>),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;American Express&#39;</span>, <span class="st">&#39;AMEX&#39;</span>),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Discover&#39;</span>, <span class="st">&#39;DISC&#39;</span>);</span></code></pre></div>
+<h3 id="category-6-rows">CATEGORY (6 rows)</h3>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> <span class="kw">CATEGORY</span> (CATEGORY_NAME, CATEGORY_DESC, DISPLAY_ORDER) <span class="kw">VALUES</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Burgers&#39;</span>, <span class="st">&#39;Burgers and sandwiches&#39;</span>, <span class="dv">1</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Sides&#39;</span>, <span class="st">&#39;Side dishes and appetizers&#39;</span>, <span class="dv">2</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Drinks&#39;</span>, <span class="st">&#39;Beverages&#39;</span>, <span class="dv">3</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Desserts&#39;</span>, <span class="st">&#39;Sweet treats&#39;</span>, <span class="dv">4</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Breakfast&#39;</span>, <span class="st">&#39;Breakfast items&#39;</span>, <span class="dv">5</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Salads&#39;</span>, <span class="st">&#39;Fresh salads&#39;</span>, <span class="dv">6</span>);</span></code></pre></div>
+<h3 id="order_type-3-rows---3nf-normalized">ORDER_TYPE (3 rows) - 3NF
+Normalized</h3>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> ORDER_TYPE (ORDER_TYPE_NAME, ORDER_TYPE_DESC) <span class="kw">VALUES</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;DINE_IN&#39;</span>, <span class="st">&#39;Customer eats at the restaurant&#39;</span>),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TAKEOUT&#39;</span>, <span class="st">&#39;Customer takes food to go&#39;</span>),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;DELIVERY&#39;</span>, <span class="st">&#39;Food is delivered to customer&#39;</span>);</span></code></pre></div>
+<h3 id="order_status-3-rows---3nf-normalized">ORDER_STATUS (3 rows) -
+3NF Normalized</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> ORDER_STATUS (ORDER_STATUS_NAME, ORDER_STATUS_DESC) <span class="kw">VALUES</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;PENDING&#39;</span>, <span class="st">&#39;Order is being prepared&#39;</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;COMPLETED&#39;</span>, <span class="st">&#39;Order has been fulfilled&#39;</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;CANCELLED&#39;</span>, <span class="st">&#39;Order was cancelled&#39;</span>);</span></code></pre></div>
+<h3 id="payment_status-3-rows---3nf-normalized">PAYMENT_STATUS (3 rows)
+- 3NF Normalized</h3>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> PAYMENT_STATUS (PAYMENT_STATUS_NAME, PAYMENT_STATUS_DESC) <span class="kw">VALUES</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;APPROVED&#39;</span>, <span class="st">&#39;Payment was approved&#39;</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;DECLINED&#39;</span>, <span class="st">&#39;Payment was declined&#39;</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;PENDING&#39;</span>, <span class="st">&#39;Payment is being processed&#39;</span>);</span></code></pre></div>
+<hr />
+<h2 id="geographic-data-1">3.2 Geographic Data</h2>
+<h3 id="zipcode-10-rows">ZIPCODE (10 rows)</h3>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> ZIPCODE (ZIPCODE, CITY, STATE_CODE, COUNTRY_CODE) <span class="kw">VALUES</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;10001&#39;</span>, <span class="st">&#39;New York&#39;</span>, <span class="st">&#39;NY&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;10002&#39;</span>, <span class="st">&#39;New York&#39;</span>, <span class="st">&#39;NY&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;90210&#39;</span>, <span class="st">&#39;Beverly Hills&#39;</span>, <span class="st">&#39;CA&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;90211&#39;</span>, <span class="st">&#39;Beverly Hills&#39;</span>, <span class="st">&#39;CA&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;60601&#39;</span>, <span class="st">&#39;Chicago&#39;</span>, <span class="st">&#39;IL&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;60602&#39;</span>, <span class="st">&#39;Chicago&#39;</span>, <span class="st">&#39;IL&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;77001&#39;</span>, <span class="st">&#39;Houston&#39;</span>, <span class="st">&#39;TX&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;33101&#39;</span>, <span class="st">&#39;Miami&#39;</span>, <span class="st">&#39;FL&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;02101&#39;</span>, <span class="st">&#39;Boston&#39;</span>, <span class="st">&#39;MA&#39;</span>, <span class="st">&#39;US&#39;</span>),</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;98101&#39;</span>, <span class="st">&#39;Seattle&#39;</span>, <span class="st">&#39;WA&#39;</span>, <span class="st">&#39;US&#39;</span>);</span></code></pre></div>
+<hr />
+<h2 id="entity-tables-1">3.3 Entity Tables</h2>
+<h3 id="store-5-rows">STORE (5 rows)</h3>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> <span class="kw">STORE</span> (STORE_NAME, STORE_NUMBER, ADDRESS_LINE1, ZIPCODE_ID, PHONE, OPEN_DATE, IS_ACTIVE) <span class="kw">VALUES</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Fast Bites Manhattan&#39;</span>, <span class="st">&#39;FB001&#39;</span>, <span class="st">&#39;123 Broadway&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;212-555-0001&#39;</span>, <span class="st">&#39;2020-01-15&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Fast Bites Manhattan East&#39;</span>, <span class="st">&#39;FB002&#39;</span>, <span class="st">&#39;456 5th Avenue&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;212-555-0002&#39;</span>, <span class="st">&#39;2020-03-20&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Fast Bites Beverly Hills&#39;</span>, <span class="st">&#39;FB003&#39;</span>, <span class="st">&#39;789 Rodeo Drive&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;310-555-0003&#39;</span>, <span class="st">&#39;2020-06-10&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Fast Bites Chicago Loop&#39;</span>, <span class="st">&#39;FB004&#39;</span>, <span class="st">&#39;321 Michigan Ave&#39;</span>, <span class="dv">5</span>, <span class="st">&#39;312-555-0004&#39;</span>, <span class="st">&#39;2021-01-05&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Fast Bites Houston Downtown&#39;</span>, <span class="st">&#39;FB005&#39;</span>, <span class="st">&#39;654 Main Street&#39;</span>, <span class="dv">7</span>, <span class="st">&#39;713-555-0005&#39;</span>, <span class="st">&#39;2021-04-15&#39;</span>, <span class="kw">TRUE</span>);</span></code></pre></div>
+<h3 id="customer-14-rows---sample-shown">CUSTOMER (14 rows - sample
+shown)</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> CUSTOMER (FIRST_NAME, LAST_NAME, EMAIL, PHONE, ZIPCODE_ID, REGISTRATION_DATE) <span class="kw">VALUES</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;John&#39;</span>, <span class="st">&#39;Smith&#39;</span>, <span class="st">&#39;john.smith@email.com&#39;</span>, <span class="st">&#39;212-555-1001&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;2022-01-10&#39;</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Emma&#39;</span>, <span class="st">&#39;Johnson&#39;</span>, <span class="st">&#39;emma.j@email.com&#39;</span>, <span class="st">&#39;212-555-1002&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;2022-02-15&#39;</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Michael&#39;</span>, <span class="st">&#39;Brown&#39;</span>, <span class="st">&#39;mbrown@email.com&#39;</span>, <span class="st">&#39;212-555-1003&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;2022-03-20&#39;</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Sarah&#39;</span>, <span class="st">&#39;Davis&#39;</span>, <span class="st">&#39;sdavis@email.com&#39;</span>, <span class="st">&#39;212-555-1004&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;2022-04-12&#39;</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;David&#39;</span>, <span class="st">&#39;Wilson&#39;</span>, <span class="st">&#39;dwilson@email.com&#39;</span>, <span class="st">&#39;310-555-2001&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;2022-01-20&#39;</span>),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Jennifer&#39;</span>, <span class="st">&#39;Martinez&#39;</span>, <span class="st">&#39;jmartinez@email.com&#39;</span>, <span class="st">&#39;310-555-2002&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;2022-02-25&#39;</span>),</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Robert&#39;</span>, <span class="st">&#39;Anderson&#39;</span>, <span class="st">&#39;randerson@email.com&#39;</span>, <span class="st">&#39;310-555-2003&#39;</span>, <span class="dv">4</span>, <span class="st">&#39;2022-03-15&#39;</span>),</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Lisa&#39;</span>, <span class="st">&#39;Taylor&#39;</span>, <span class="st">&#39;ltaylor@email.com&#39;</span>, <span class="st">&#39;312-555-3001&#39;</span>, <span class="dv">5</span>, <span class="st">&#39;2022-05-10&#39;</span>),</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;James&#39;</span>, <span class="st">&#39;Thomas&#39;</span>, <span class="st">&#39;jthomas@email.com&#39;</span>, <span class="st">&#39;312-555-3002&#39;</span>, <span class="dv">6</span>, <span class="st">&#39;2022-06-15&#39;</span>),</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Mary&#39;</span>, <span class="st">&#39;Jackson&#39;</span>, <span class="st">&#39;mjackson@email.com&#39;</span>, <span class="st">&#39;713-555-4001&#39;</span>, <span class="dv">7</span>, <span class="st">&#39;2022-07-20&#39;</span>),</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Patricia&#39;</span>, <span class="st">&#39;White&#39;</span>, <span class="st">&#39;pwhite@email.com&#39;</span>, <span class="st">&#39;305-555-5001&#39;</span>, <span class="dv">8</span>, <span class="st">&#39;2022-08-10&#39;</span>),</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Christopher&#39;</span>, <span class="st">&#39;Harris&#39;</span>, <span class="st">&#39;charris@email.com&#39;</span>, <span class="st">&#39;617-555-6001&#39;</span>, <span class="dv">9</span>, <span class="st">&#39;2022-09-15&#39;</span>),</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Amanda&#39;</span>, <span class="st">&#39;Clark&#39;</span>, <span class="st">&#39;aclark@email.com&#39;</span>, <span class="st">&#39;206-555-7001&#39;</span>, <span class="dv">10</span>, <span class="st">&#39;2022-10-20&#39;</span>),</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Guest&#39;</span>, <span class="st">&#39;Customer&#39;</span>, <span class="kw">NULL</span>, <span class="kw">NULL</span>, <span class="kw">NULL</span>, <span class="st">&#39;2022-01-01&#39;</span>);</span></code></pre></div>
+<hr />
+<h2 id="product-tables-1">3.4 Product Tables</h2>
+<h3 id="menu_item-22-rows---sample-shown">MENU_ITEM (22 rows - sample
+shown)</h3>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> MENU_ITEM (MENU_ITEM_NAME, MENU_ITEM_DESC, CATEGORY_ID, SKU, IS_ACTIVE) <span class="kw">VALUES</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- Burgers</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Classic Burger&#39;</span>, <span class="st">&#39;Beef patty with lettuce, tomato, and special sauce&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;BRG-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Cheeseburger&#39;</span>, <span class="st">&#39;Classic burger with cheddar cheese&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;BRG-002&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Double Burger&#39;</span>, <span class="st">&#39;Two beef patties with all the fixings&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;BRG-003&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Chicken Burger&#39;</span>, <span class="st">&#39;Grilled chicken breast sandwich&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;BRG-004&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Veggie Burger&#39;</span>, <span class="st">&#39;Plant-based patty&#39;</span>, <span class="dv">1</span>, <span class="st">&#39;BRG-005&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">-- Sides</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;French Fries&#39;</span>, <span class="st">&#39;Crispy golden fries&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;SID-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Onion Rings&#39;</span>, <span class="st">&#39;Battered and fried onion rings&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;SID-002&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Chicken Nuggets&#39;</span>, <span class="st">&#39;6-piece chicken nuggets&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;SID-003&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Mozzarella Sticks&#39;</span>, <span class="st">&#39;4-piece mozzarella sticks&#39;</span>, <span class="dv">2</span>, <span class="st">&#39;SID-004&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- Drinks</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Coca-Cola&#39;</span>, <span class="st">&#39;Medium soft drink&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Diet Coke&#39;</span>, <span class="st">&#39;Medium diet soft drink&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-002&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Sprite&#39;</span>, <span class="st">&#39;Medium lemon-lime drink&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-003&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Orange Juice&#39;</span>, <span class="st">&#39;Fresh orange juice&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-004&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Coffee&#39;</span>, <span class="st">&#39;Hot brewed coffee&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-005&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Milkshake&#39;</span>, <span class="st">&#39;Vanilla, chocolate, or strawberry&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;DRK-006&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a><span class="co">-- Desserts</span></span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Apple Pie&#39;</span>, <span class="st">&#39;Warm apple pie&#39;</span>, <span class="dv">4</span>, <span class="st">&#39;DES-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Ice Cream Sundae&#39;</span>, <span class="st">&#39;Vanilla ice cream with toppings&#39;</span>, <span class="dv">4</span>, <span class="st">&#39;DES-002&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Chocolate Chip Cookie&#39;</span>, <span class="st">&#39;Freshly baked cookie&#39;</span>, <span class="dv">4</span>, <span class="st">&#39;DES-003&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a><span class="co">-- Breakfast</span></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Breakfast Burrito&#39;</span>, <span class="st">&#39;Eggs, cheese, and sausage wrapped&#39;</span>, <span class="dv">5</span>, <span class="st">&#39;BRK-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Pancakes&#39;</span>, <span class="st">&#39;Stack of 3 fluffy pancakes&#39;</span>, <span class="dv">5</span>, <span class="st">&#39;BRK-002&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a><span class="co">-- Salads</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Caesar Salad&#39;</span>, <span class="st">&#39;Romaine with caesar dressing&#39;</span>, <span class="dv">6</span>, <span class="st">&#39;SAL-001&#39;</span>, <span class="kw">TRUE</span>),</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;Garden Salad&#39;</span>, <span class="st">&#39;Mixed greens with vegetables&#39;</span>, <span class="dv">6</span>, <span class="st">&#39;SAL-002&#39;</span>, <span class="kw">TRUE</span>);</span></code></pre></div>
+<h3 id="price-22-rows---sample-shown">PRICE (22 rows - sample
+shown)</h3>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @usd_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> PRICE (MENU_ITEM_ID, <span class="kw">COST</span>, SALE_PRICE, TAX_RATE, CURRENCY_ID, EFFECTIVE_DATE, IS_CURRENT) <span class="kw">VALUES</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- Burgers (good profit margins)</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, <span class="fl">3.00</span>, <span class="fl">8.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Classic Burger</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span>, <span class="fl">3.25</span>, <span class="fl">9.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Cheeseburger</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>(<span class="dv">3</span>, <span class="fl">5.00</span>, <span class="fl">12.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Double Burger</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>(<span class="dv">4</span>, <span class="fl">3.50</span>, <span class="fl">9.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Chicken Burger</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>(<span class="dv">5</span>, <span class="fl">3.80</span>, <span class="fl">10.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Veggie Burger</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="co">-- Sides</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>(<span class="dv">6</span>, <span class="fl">0.80</span>, <span class="fl">3.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- French Fries</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>(<span class="dv">7</span>, <span class="fl">1.20</span>, <span class="fl">4.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Onion Rings</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>(<span class="dv">8</span>, <span class="fl">2.00</span>, <span class="fl">5.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Chicken Nuggets</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>(<span class="dv">9</span>, <span class="fl">1.50</span>, <span class="fl">4.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),   <span class="co">-- Mozzarella Sticks</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- Drinks (highest margin items)</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>(<span class="dv">10</span>, <span class="fl">0.30</span>, <span class="fl">2.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Coca-Cola</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>(<span class="dv">11</span>, <span class="fl">0.30</span>, <span class="fl">2.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Diet Coke</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>(<span class="dv">12</span>, <span class="fl">0.30</span>, <span class="fl">2.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Sprite</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>(<span class="dv">13</span>, <span class="fl">0.80</span>, <span class="fl">3.49</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Orange Juice</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>(<span class="dv">14</span>, <span class="fl">0.40</span>, <span class="fl">2.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Coffee</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>(<span class="dv">15</span>, <span class="fl">1.50</span>, <span class="fl">4.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Milkshake</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="co">-- Desserts</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>(<span class="dv">16</span>, <span class="fl">0.90</span>, <span class="fl">2.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Apple Pie</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>(<span class="dv">17</span>, <span class="fl">1.20</span>, <span class="fl">3.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Ice Cream Sundae</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>(<span class="dv">18</span>, <span class="fl">0.50</span>, <span class="fl">1.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Cookie</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="co">-- Breakfast</span></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>(<span class="dv">19</span>, <span class="fl">2.50</span>, <span class="fl">6.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Breakfast Burrito</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>(<span class="dv">20</span>, <span class="fl">1.80</span>, <span class="fl">5.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Pancakes</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a><span class="co">-- Salads</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>(<span class="dv">21</span>, <span class="fl">2.00</span>, <span class="fl">7.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>),  <span class="co">-- Caesar Salad</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>(<span class="dv">22</span>, <span class="fl">1.50</span>, <span class="fl">6.99</span>, <span class="fl">0.0800</span>, @usd_id, <span class="st">&#39;2023-01-01&#39;</span>, <span class="kw">TRUE</span>);  <span class="co">-- Garden Salad</span></span></code></pre></div>
+<hr />
+<h2 id="transaction-tables-1">3.5 Transaction Tables</h2>
+<h3 id="ticket-81-rows---sample-shown">TICKET (81 rows - sample
+shown)</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Using FK IDs for 3NF compliance</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @dine_in_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @takeout_id <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @completed_id <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @usd_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> TICKET (TICKET_NUMBER, TICKET_DATE, STORE_ID, CUSTOMER_ID, SUBTOTAL, TAX_AMOUNT, TOTAL_ORDER, CURRENCY_ID, ORDER_TYPE_ID, ORDER_STATUS_ID) <span class="kw">VALUES</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="co">-- December 2023</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TKT-2023-12-001&#39;</span>, <span class="st">&#39;2023-12-01 12:30:00&#39;</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">15.47</span>, <span class="fl">1.24</span>, <span class="fl">16.71</span>, @usd_id, @dine_in_id, @completed_id),</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TKT-2023-12-002&#39;</span>, <span class="st">&#39;2023-12-02 13:15:00&#39;</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">12.48</span>, <span class="fl">1.00</span>, <span class="fl">13.48</span>, @usd_id, @takeout_id, @completed_id),</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TKT-2023-12-003&#39;</span>, <span class="st">&#39;2023-12-05 18:45:00&#39;</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="fl">23.96</span>, <span class="fl">1.92</span>, <span class="fl">25.88</span>, @usd_id, @dine_in_id, @completed_id),</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TKT-2023-12-004&#39;</span>, <span class="st">&#39;2023-12-08 11:20:00&#39;</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">35.92</span>, <span class="fl">2.87</span>, <span class="fl">38.79</span>, @usd_id, @dine_in_id, @completed_id),</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>(<span class="st">&#39;TKT-2023-12-005&#39;</span>, <span class="st">&#39;2023-12-10 19:30:00&#39;</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">18.47</span>, <span class="fl">1.48</span>, <span class="fl">19.95</span>, @usd_id, @takeout_id, @completed_id);</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co">-- ... (81 total tickets spanning 12 months)</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- Full data in dml_3nf_compliant.sql</span></span></code></pre></div>
+<h3 id="ticket_item-280-rows---sample-shown">TICKET_ITEM (280+ rows -
+sample shown)</h3>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> TICKET_ITEM (TICKET_ID, NUMSEQ, MENU_ITEM_ID, PRICE_ID, QUANTITY, UNIT_PRICE, LINE_TOTAL) <span class="kw">VALUES</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- Ticket 1 items</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">8.99</span>, <span class="fl">8.99</span>),   <span class="co">-- Classic Burger</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="fl">3.49</span>, <span class="fl">3.49</span>),   <span class="co">-- Fries</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">1</span>, <span class="fl">2.49</span>, <span class="fl">2.49</span>), <span class="co">-- Coke</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- Ticket 2 items</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">9.49</span>, <span class="fl">9.49</span>),   <span class="co">-- Cheeseburger</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">1</span>, <span class="fl">2.49</span>, <span class="fl">2.49</span>), <span class="co">-- Coke</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="co">-- Ticket 3 items</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">8.99</span>, <span class="fl">17.98</span>),  <span class="co">-- Classic Burger x2</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">2</span>, <span class="fl">3.49</span>, <span class="fl">6.98</span>);   <span class="co">-- Fries x2</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="co">-- ... (280+ total line items)</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- Full data in dml_3nf_compliant.sql</span></span></code></pre></div>
+<h3 id="payment-81-rows---sample-shown">PAYMENT (81 rows - sample
+shown)</h3>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @cash_type <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @card_type <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @visa_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @mc_id <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @amex_id <span class="op">=</span> <span class="dv">3</span>;</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @approved_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> @usd_id <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> PAYMENT (TICKET_ID, PAYMENT_TYPE_ID, CARD_TYPE_ID, AMOUNT, CURRENCY_ID, CARD_LAST_FOUR, AUTHORIZATION_CODE, PAYMENT_STATUS_ID) <span class="kw">VALUES</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, @card_type, @visa_id, <span class="fl">16.71</span>, @usd_id, <span class="st">&#39;4321&#39;</span>, <span class="st">&#39;AUTH-001&#39;</span>, @approved_id),</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span>, @cash_type, <span class="kw">NULL</span>, <span class="fl">13.48</span>, @usd_id, <span class="kw">NULL</span>, <span class="kw">NULL</span>, @approved_id),</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>(<span class="dv">3</span>, @card_type, @mc_id, <span class="fl">25.88</span>, @usd_id, <span class="st">&#39;5678&#39;</span>, <span class="st">&#39;AUTH-002&#39;</span>, @approved_id),</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>(<span class="dv">4</span>, @card_type, @amex_id, <span class="fl">38.79</span>, @usd_id, <span class="st">&#39;9012&#39;</span>, <span class="st">&#39;AUTH-003&#39;</span>, @approved_id),</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>(<span class="dv">5</span>, @card_type, @visa_id, <span class="fl">19.95</span>, @usd_id, <span class="st">&#39;3456&#39;</span>, <span class="st">&#39;AUTH-004&#39;</span>, @approved_id);</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- ... (81 total payments)</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="co">-- Full data in dml_3nf_compliant.sql</span></span></code></pre></div>
+<hr />
+<h1 id="model-explanation">4. Model Explanation</h1>
+<h2 id="normalization-analysis">4.1 Normalization Analysis</h2>
+<p>Our database is <strong>100% Third Normal Form (3NF)
+Compliant</strong>.</p>
+<h3 id="first-normal-form-1nf">First Normal Form (1NF) ✓</h3>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic values</td>
+<td>All columns contain single, indivisible values</td>
+</tr>
+<tr>
+<td>Primary keys</td>
+<td>Every table has a defined primary key</td>
+</tr>
+<tr>
+<td>No repeating groups</td>
+<td>No arrays or comma-separated values</td>
+</tr>
+<tr>
+<td>Unique column names</td>
+<td>All column names are unique within tables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> Customer names are split into
+<code>FIRST_NAME</code> and <code>LAST_NAME</code> (atomic), not stored
+as a single <code>FULL_NAME</code> field.</p>
+<h3 id="second-normal-form-2nf">Second Normal Form (2NF) ✓</h3>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1NF satisfied</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No partial dependencies</td>
+<td>All non-key attributes depend on the entire primary key</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> In <code>TICKET_ITEM</code> (composite PK:
+TICKET_ID + NUMSEQ), all attributes (QUANTITY, UNIT_PRICE, LINE_TOTAL)
+depend on both parts of the key, not just one.</p>
+<h3 id="third-normal-form-3nf">Third Normal Form (3NF) ✓</h3>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2NF satisfied</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No transitive dependencies</td>
+<td>All non-key attributes depend only on the primary key</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3NF Improvements Made:</strong></p>
+<p>We identified and eliminated 3 transitive dependencies:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 25%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Original Table</th>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TICKET</td>
+<td>ORDER_TYPE stored as VARCHAR(20)</td>
+<td>Created ORDER_TYPE lookup table</td>
+</tr>
+<tr>
+<td>TICKET</td>
+<td>STATUS stored as VARCHAR(20)</td>
+<td>Created ORDER_STATUS lookup table</td>
+</tr>
+<tr>
+<td>PAYMENT</td>
+<td>PAYMENT_STATUS stored as VARCHAR(20)</td>
+<td>Created PAYMENT_STATUS lookup table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Before (Violation):</strong></p>
+<pre><code>TICKET.ORDER_TYPE = &#39;DINE_IN&#39; -- String value, transitive dependency</code></pre>
+<p><strong>After (3NF Compliant):</strong></p>
+<pre><code>TICKET.ORDER_TYPE_ID → ORDER_TYPE.ORDER_TYPE_ID → ORDER_TYPE_NAME</code></pre>
+<hr />
+<h2 id="design-decisions">4.2 Design Decisions</h2>
+<h3 id="surrogate-keys">1. Surrogate Keys</h3>
+<p>We use auto-increment surrogate keys (e.g., CUSTOMER_ID, TICKET_ID)
+because: - Customers don’t have a natural unique identifier - Surrogate
+keys are more efficient for joins - They remain stable even if business
+rules change</p>
+<h3 id="composite-primary-key">2. Composite Primary Key</h3>
+<p><code>TICKET_ITEM</code> uses a composite PK (TICKET_ID, NUMSEQ)
+because: - Each line item belongs to exactly one ticket - NUMSEQ
+provides ordering within the ticket - This follows the course
+methodology</p>
+<h3 id="lookup-tables-2">3. Lookup Tables</h3>
+<p>All enumeration values are stored in separate tables: - Ensures data
+consistency - Allows adding new values without schema changes - Enables
+storing additional metadata (descriptions)</p>
+<h3 id="intentional-denormalization">4. Intentional Denormalization</h3>
+<p>Some calculated fields are stored for performance:</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIT_PRICE in TICKET_ITEM</td>
+<td>Preserves historical price at time of order</td>
+</tr>
+<tr>
+<td>LINE_TOTAL in TICKET_ITEM</td>
+<td>Avoids recalculation on every query</td>
+</tr>
+<tr>
+<td>TOTAL_ORDER in TICKET</td>
+<td>Performance optimization for reports</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="relationship-explanations">4.3 Relationship Explanations</h2>
+<h3 id="one-to-many-1n-relationships">One-to-Many (1:N)
+Relationships</h3>
+<p>All relationships in our schema are 1:N, enforced by foreign
+keys:</p>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Business Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STORE → TICKET</td>
+<td>One store processes many orders</td>
+</tr>
+<tr>
+<td>CUSTOMER → TICKET</td>
+<td>One customer can place many orders</td>
+</tr>
+<tr>
+<td>TICKET → TICKET_ITEM</td>
+<td>One order contains many line items</td>
+</tr>
+<tr>
+<td>TICKET → PAYMENT</td>
+<td>One order can have multiple payments (split pay)</td>
+</tr>
+<tr>
+<td>MENU_ITEM → TICKET_ITEM</td>
+<td>One menu item appears in many orders</td>
+</tr>
+<tr>
+<td>CATEGORY → MENU_ITEM</td>
+<td>One category contains many items</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="sql-queries-and-answers">5. SQL Queries and Answers</h1>
+<h2 id="question-1-customers-top-3-favorite-dishes">Question 1:
+Customer’s Top 3 Favorite Dishes</h2>
+<p><strong>Business Question:</strong> What are the 3 most popular menu
+items by total quantity ordered?</p>
+<h3 id="sql-statement">SQL Statement:</h3>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    m.MENU_ITEM_NAME <span class="kw">AS</span> <span class="st">&#39;Dish Name&#39;</span>,</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    c.CATEGORY_NAME <span class="kw">AS</span> <span class="st">&#39;Category&#39;</span>,</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(ti.QUANTITY) <span class="kw">AS</span> <span class="st">&#39;Total Ordered&#39;</span>,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> ti.TICKET_ID) <span class="kw">AS</span> <span class="st">&#39;Number of Orders&#39;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> TICKET_ITEM ti</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> MENU_ITEM m <span class="kw">ON</span> ti.MENU_ITEM_ID <span class="op">=</span> m.MENU_ITEM_ID</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> <span class="kw">CATEGORY</span> c <span class="kw">ON</span> m.CATEGORY_ID <span class="op">=</span> c.CATEGORY_ID</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> m.MENU_ITEM_ID, m.MENU_ITEM_NAME, c.CATEGORY_NAME</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">SUM</span>(ti.QUANTITY) <span class="kw">DESC</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">3</span>;</span></code></pre></div>
+<h3 id="output">Output:</h3>
+<table>
+<thead>
+<tr>
+<th>Dish Name</th>
+<th>Category</th>
+<th>Total Ordered</th>
+<th>Number of Orders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>French Fries</td>
+<td>Sides</td>
+<td>105</td>
+<td>77</td>
+</tr>
+<tr>
+<td>Coca-Cola</td>
+<td>Drinks</td>
+<td>96</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Classic Burger</td>
+<td>Burgers</td>
+<td>60</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Insight:</strong> French Fries is the most popular item,
+ordered in 77 different transactions with 105 total units sold. This is
+typical for fast food - sides and drinks are frequently added to
+orders.</p>
+<hr />
+<h2 id="question-2-revenue-per-type-of-credit-card-vs-cash">Question 2:
+Revenue per Type of Credit Card vs Cash</h2>
+<p><strong>Business Question:</strong> How much revenue does each
+payment method (Cash, Visa, MasterCard, Amex) generate?</p>
+<h3 id="sql-statement-1">SQL Statement:</h3>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">CASE</span> </span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> pt.PAYMENT_TYPE_NAME <span class="op">=</span> <span class="st">&#39;Cash&#39;</span> <span class="cf">THEN</span> <span class="st">&#39;Cash&#39;</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> ct.CARD_TYPE_NAME <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="cf">THEN</span> ct.CARD_TYPE_NAME</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">ELSE</span> <span class="st">&#39;Other&#39;</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">END</span> <span class="kw">AS</span> <span class="st">&#39;Payment Method&#39;</span>,</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(p.PAYMENT_ID) <span class="kw">AS</span> <span class="st">&#39;Transactions&#39;</span>,</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(p.AMOUNT), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Total Revenue&#39;</span>,</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">AVG</span>(p.AMOUNT), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Avg Transaction&#39;</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> PAYMENT p</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> PAYMENT_TYPE pt <span class="kw">ON</span> p.PAYMENT_TYPE_ID <span class="op">=</span> pt.PAYMENT_TYPE_ID</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> CARD_TYPE ct <span class="kw">ON</span> p.CARD_TYPE_ID <span class="op">=</span> ct.CARD_TYPE_ID</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> </span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">CASE</span> </span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> pt.PAYMENT_TYPE_NAME <span class="op">=</span> <span class="st">&#39;Cash&#39;</span> <span class="cf">THEN</span> <span class="st">&#39;Cash&#39;</span></span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">WHEN</span> ct.CARD_TYPE_NAME <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="cf">THEN</span> ct.CARD_TYPE_NAME</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">ELSE</span> <span class="st">&#39;Other&#39;</span></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">END</span></span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">SUM</span>(p.AMOUNT) <span class="kw">DESC</span>;</span></code></pre></div>
+<h3 id="output-1">Output:</h3>
+<table>
+<thead>
+<tr>
+<th>Payment Method</th>
+<th>Transactions</th>
+<th>Total Revenue</th>
+<th>Avg Transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visa</td>
+<td>33</td>
+<td>$947.59</td>
+<td>$28.71</td>
+</tr>
+<tr>
+<td>MasterCard</td>
+<td>20</td>
+<td>$542.83</td>
+<td>$27.14</td>
+</tr>
+<tr>
+<td>American Express</td>
+<td>10</td>
+<td>$405.85</td>
+<td>$40.59</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>19</td>
+<td>$319.21</td>
+<td>$16.80</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Insight:</strong> Credit cards dominate with 63 transactions
+($1,896.27), while cash represents only 19 transactions ($319.21).
+American Express customers have the highest average transaction
+($40.59), suggesting premium customers prefer this card.</p>
+<hr />
+<h2 id="question-3-average-amount-spent-per-purchase">Question 3:
+Average Amount Spent per Purchase</h2>
+<p><strong>Business Question:</strong> What is the average ticket value
+and related statistics?</p>
+<h3 id="sql-statement-2">SQL Statement:</h3>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(t.TICKET_ID) <span class="kw">AS</span> <span class="st">&#39;Total Tickets&#39;</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">MIN</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Min Amount&#39;</span>,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">AVG</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Avg Amount&#39;</span>,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">MAX</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Max Amount&#39;</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Total Revenue&#39;</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> TICKET t</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> ORDER_STATUS os <span class="kw">ON</span> t.ORDER_STATUS_ID <span class="op">=</span> os.ORDER_STATUS_ID</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> os.ORDER_STATUS_NAME <span class="op">=</span> <span class="st">&#39;COMPLETED&#39;</span>;</span></code></pre></div>
+<h3 id="output-2">Output:</h3>
+<table>
+<thead>
+<tr>
+<th>Total Tickets</th>
+<th>Min Amount</th>
+<th>Avg Amount</th>
+<th>Max Amount</th>
+<th>Total Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>82</td>
+<td>$10.25</td>
+<td>$27.02</td>
+<td>$50.65</td>
+<td>$2,215.48</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Insight:</strong> With 82 completed orders, the average
+ticket is $27.02. The range from $10.25 to $50.65 shows varied order
+sizes, from single items to family-style orders.</p>
+<hr />
+<h2 id="question-4-revenue-profit-for-last-12-months">Question 4:
+Revenue &amp; Profit for Last 12 Months</h2>
+<p><strong>Business Question:</strong> Show monthly revenue and profit
+trends for the last 12 months.</p>
+<h3 id="sql-statement-3">SQL Statement:</h3>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    DATE_FORMAT(t.TICKET_DATE, <span class="st">&#39;%Y-%m&#39;</span>) <span class="kw">AS</span> <span class="st">&#39;Month&#39;</span>,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> t.TICKET_ID) <span class="kw">AS</span> <span class="st">&#39;Orders&#39;</span>,</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Revenue&#39;</span>,</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(ti.QUANTITY <span class="op">*</span> (pr.SALE_PRICE <span class="op">-</span> pr.<span class="kw">COST</span>)), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Profit&#39;</span>,</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>((<span class="fu">SUM</span>(ti.QUANTITY <span class="op">*</span> (pr.SALE_PRICE <span class="op">-</span> pr.<span class="kw">COST</span>)) <span class="op">/</span> <span class="fu">SUM</span>(t.TOTAL_ORDER)) <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Margin %&#39;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> TICKET t</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> ORDER_STATUS os <span class="kw">ON</span> t.ORDER_STATUS_ID <span class="op">=</span> os.ORDER_STATUS_ID</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> TICKET_ITEM ti <span class="kw">ON</span> t.TICKET_ID <span class="op">=</span> ti.TICKET_ID</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> PRICE pr <span class="kw">ON</span> ti.PRICE_ID <span class="op">=</span> pr.PRICE_ID</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> os.ORDER_STATUS_NAME <span class="op">=</span> <span class="st">&#39;COMPLETED&#39;</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> t.TICKET_DATE <span class="kw">BETWEEN</span> <span class="st">&#39;2023-12-01&#39;</span> <span class="kw">AND</span> <span class="st">&#39;2024-11-30&#39;</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> DATE_FORMAT(t.TICKET_DATE, <span class="st">&#39;%Y-%m&#39;</span>)</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> DATE_FORMAT(t.TICKET_DATE, <span class="st">&#39;%Y-%m&#39;</span>);</span></code></pre></div>
+<h3 id="output-3">Output:</h3>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Orders</th>
+<th>Revenue</th>
+<th>Profit</th>
+<th>Margin %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-12</td>
+<td>5</td>
+<td>$305.07</td>
+<td>$75.07</td>
+<td>24.61%</td>
+</tr>
+<tr>
+<td>2024-01</td>
+<td>6</td>
+<td>$499.90</td>
+<td>$94.75</td>
+<td>18.95%</td>
+</tr>
+<tr>
+<td>2024-02</td>
+<td>7</td>
+<td>$836.18</td>
+<td>$140.56</td>
+<td>16.81%</td>
+</tr>
+<tr>
+<td>2024-03</td>
+<td>7</td>
+<td>$660.36</td>
+<td>$111.68</td>
+<td>16.91%</td>
+</tr>
+<tr>
+<td>2024-04</td>
+<td>7</td>
+<td>$758.93</td>
+<td>$124.83</td>
+<td>16.45%</td>
+</tr>
+<tr>
+<td>2024-05</td>
+<td>7</td>
+<td>$690.58</td>
+<td>$120.35</td>
+<td>17.43%</td>
+</tr>
+<tr>
+<td>2024-06</td>
+<td>7</td>
+<td>$762.73</td>
+<td>$132.10</td>
+<td>17.32%</td>
+</tr>
+<tr>
+<td>2024-07</td>
+<td>7</td>
+<td>$667.27</td>
+<td>$111.49</td>
+<td>16.71%</td>
+</tr>
+<tr>
+<td>2024-08</td>
+<td>7</td>
+<td>$738.39</td>
+<td>$124.81</td>
+<td>16.90%</td>
+</tr>
+<tr>
+<td>2024-09</td>
+<td>7</td>
+<td>$705.06</td>
+<td>$116.98</td>
+<td>16.59%</td>
+</tr>
+<tr>
+<td>2024-10</td>
+<td>7</td>
+<td>$809.45</td>
+<td>$133.18</td>
+<td>16.45%</td>
+</tr>
+<tr>
+<td>2024-11</td>
+<td>7</td>
+<td>$700.15</td>
+<td>$115.88</td>
+<td>16.55%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Insight:</strong> Revenue stabilized at 7 orders/month from
+February onwards. February had the highest revenue ($836.18). Profit
+margins average around 17%, consistent with typical fast-food industry
+benchmarks.</p>
+<hr />
+<h2
+id="question-5-which-zip-code-generates-highest-revenue-custom-question">Question
+5: Which ZIP Code Generates Highest Revenue? (Custom Question)</h2>
+<p><strong>Business Question:</strong> Which geographic area (by ZIP
+code) brings in the most revenue? This analysis helps identify
+high-value markets for expansion and targeted marketing.</p>
+<h3 id="sql-statement-4">SQL Statement:</h3>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    z.ZIPCODE <span class="kw">AS</span> <span class="st">&#39;ZIP Code&#39;</span>,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    z.CITY <span class="kw">AS</span> <span class="st">&#39;City&#39;</span>,</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    z.STATE_CODE <span class="kw">AS</span> <span class="st">&#39;State&#39;</span>,</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> c.CUSTOMER_ID) <span class="kw">AS</span> <span class="st">&#39;Customers&#39;</span>,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> t.TICKET_ID) <span class="kw">AS</span> <span class="st">&#39;Orders&#39;</span>,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Revenue&#39;</span>,</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">AVG</span>(t.TOTAL_ORDER), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Avg Order&#39;</span>,</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROUND</span>(<span class="fu">SUM</span>(t.TOTAL_ORDER) <span class="op">/</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> c.CUSTOMER_ID), <span class="dv">2</span>) <span class="kw">AS</span> <span class="st">&#39;Revenue/Customer&#39;</span></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> TICKET t</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> ORDER_STATUS os <span class="kw">ON</span> t.ORDER_STATUS_ID <span class="op">=</span> os.ORDER_STATUS_ID</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> CUSTOMER c <span class="kw">ON</span> t.CUSTOMER_ID <span class="op">=</span> c.CUSTOMER_ID</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> ZIPCODE z <span class="kw">ON</span> c.ZIPCODE_ID <span class="op">=</span> z.ZIPCODE_ID</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> os.ORDER_STATUS_NAME <span class="op">=</span> <span class="st">&#39;COMPLETED&#39;</span></span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> z.ZIPCODE_ID, z.ZIPCODE, z.CITY, z.STATE_CODE</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">SUM</span>(t.TOTAL_ORDER) <span class="kw">DESC</span>;</span></code></pre></div>
+<h3 id="output-4">Output:</h3>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 7%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>ZIP Code</th>
+<th>City</th>
+<th>State</th>
+<th>Customers</th>
+<th>Orders</th>
+<th>Revenue</th>
+<th>Avg Order</th>
+<th>Rev/Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90210</td>
+<td>Beverly Hills</td>
+<td>CA</td>
+<td>2</td>
+<td>13</td>
+<td>$551.82</td>
+<td>$42.45</td>
+<td>$275.91</td>
+</tr>
+<tr>
+<td>10002</td>
+<td>New York</td>
+<td>NY</td>
+<td>2</td>
+<td>23</td>
+<td>$503.59</td>
+<td>$21.90</td>
+<td>$251.80</td>
+</tr>
+<tr>
+<td>10001</td>
+<td>New York</td>
+<td>NY</td>
+<td>2</td>
+<td>26</td>
+<td>$440.56</td>
+<td>$16.94</td>
+<td>$220.28</td>
+</tr>
+<tr>
+<td>90211</td>
+<td>Beverly Hills</td>
+<td>CA</td>
+<td>1</td>
+<td>4</td>
+<td>$196.17</td>
+<td>$49.04</td>
+<td>$196.17</td>
+</tr>
+<tr>
+<td>60601</td>
+<td>Chicago</td>
+<td>IL</td>
+<td>1</td>
+<td>6</td>
+<td>$184.35</td>
+<td>$30.73</td>
+<td>$184.35</td>
+</tr>
+<tr>
+<td>60602</td>
+<td>Chicago</td>
+<td>IL</td>
+<td>1</td>
+<td>5</td>
+<td>$176.22</td>
+<td>$35.24</td>
+<td>$176.22</td>
+</tr>
+<tr>
+<td>77001</td>
+<td>Houston</td>
+<td>TX</td>
+<td>1</td>
+<td>5</td>
+<td>$162.77</td>
+<td>$32.55</td>
+<td>$162.77</td>
+</tr>
+</tbody>
+</table>
+<h3 id="business-insight">Business Insight:</h3>
+<p>Beverly Hills ZIP codes (90210, 90211) have the <strong>highest
+average order values</strong> ($42.45 and $49.04), indicating premium
+customers. New York (10001, 10002) leads in <strong>order
+volume</strong> (49 total orders) but with lower ticket values. For
+expansion strategy: target Beverly Hills for premium offerings and New
+York for volume-driven promotions.</p>
+<hr />
+<h1 id="bonus-web-platform">6. Bonus: Web Platform</h1>
+<p>We developed a full-stack web application to interact with the
+database in real-time.</p>
+<h2 id="technology-stack">6.1 Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frontend</strong></td>
+<td>Vue.js 3, Vite, Mermaid.js</td>
+</tr>
+<tr>
+<td><strong>Backend</strong></td>
+<td>Node.js, Express.js</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>MySQL 8.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="features">6.2 Features</h2>
+<ol type="1">
+<li><strong>Interactive ERD Visualization</strong> - Dynamic database
+schema diagram</li>
+<li><strong>Table Browser</strong> - Browse all 15 tables with
+pagination</li>
+<li><strong>Query Runner</strong> - Execute Q1-Q5 with live results and
+charts</li>
+<li><strong>Create Ticket (POS)</strong> - Full order creation with
+transactions</li>
+<li><strong>Analytics Dashboard</strong> - Visual charts for business
+metrics</li>
+<li><strong>SQL Log</strong> - Real-time logging of all SQL
+statements</li>
+</ol>
+<h2 id="screenshots">6.3 Screenshots</h2>
+<h3 id="erd-visualization">ERD Visualization</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1TTFh_ICpmm7kAn1EHaecq7jKfMcREstT"
+alt="ERD Visualization" />
+<figcaption aria-hidden="true">ERD Visualization</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1TTFh_ICpmm7kAn1EHaecq7jKfMcREstT/view?usp=sharing">ERD
+Visualization on Google Drive</a></p>
+<h3 id="table-browser">Table Browser</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=16YCOTd0GwSzi0E7zsrYStZ9TR38rLwwP"
+alt="Table Browser" />
+<figcaption aria-hidden="true">Table Browser</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/16YCOTd0GwSzi0E7zsrYStZ9TR38rLwwP/view?usp=sharing">Table
+Browser on Google Drive</a></p>
+<h3 id="query-runner---q1-top-3-favorite-dishes">Query Runner - Q1: Top
+3 Favorite Dishes</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1pWacpr6xEg4Few-2vAu7LykNw0eF3DIU"
+alt="Q1 Results" />
+<figcaption aria-hidden="true">Q1 Results</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1pWacpr6xEg4Few-2vAu7LykNw0eF3DIU/view?usp=sharing">Q1
+Top 3 Dishes on Google Drive</a></p>
+<h3 id="query-runner---q2-revenue-by-payment-method">Query Runner - Q2:
+Revenue by Payment Method</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1f6BQezpKzUnCzqMQYXHaRC6n7kNuieyb"
+alt="Q2 Results" />
+<figcaption aria-hidden="true">Q2 Results</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1f6BQezpKzUnCzqMQYXHaRC6n7kNuieyb/view?usp=sharing">Q2
+Payment Methods on Google Drive</a></p>
+<h3 id="query-runner---q3-average-amount-per-purchase">Query Runner -
+Q3: Average Amount per Purchase</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1oN6i5kdqxWXu11JHh-fQDfQQplt7CrkI"
+alt="Q3 Results" />
+<figcaption aria-hidden="true">Q3 Results</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1oN6i5kdqxWXu11JHh-fQDfQQplt7CrkI/view?usp=sharing">Q3
+Average Purchase on Google Drive</a></p>
+<h3
+id="query-runner---q4-revenue-profit-last-12-months-with-chart">Query
+Runner - Q4: Revenue &amp; Profit Last 12 Months (with Chart)</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1ObZstekThdV82UoF1DDHGAqeu3MvhJcS"
+alt="Q4 Results" />
+<figcaption aria-hidden="true">Q4 Results</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1ObZstekThdV82UoF1DDHGAqeu3MvhJcS/view?usp=sharing">Q4
+Revenue &amp; Profit Chart on Google Drive</a></p>
+<h3 id="query-runner---q5-revenue-by-zip-code">Query Runner - Q5:
+Revenue by ZIP Code</h3>
+<figure>
+<img
+src="https://drive.google.com/uc?export=view&amp;id=1oNSHe7AbOvOErfi07WMMxj_fsLkfUU6F"
+alt="Q5 Results" />
+<figcaption aria-hidden="true">Q5 Results</figcaption>
+</figure>
+<p><strong>View full image:</strong> <a
+href="https://drive.google.com/file/d/1oNSHe7AbOvOErfi07WMMxj_fsLkfUU6F/view?usp=sharing">Q5
+ZIP Code Revenue on Google Drive</a></p>
+<h2 id="how-to-run">6.4 How to Run</h2>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 1: Start Backend</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> start</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Server runs on http://localhost:3001</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Terminal 2: Start Frontend</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="co"># App runs on http://localhost:5173</span></span></code></pre></div>
+<hr />
+<h1 id="appendix-files-included">Appendix: Files Included</h1>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 44%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fastfood_op.mwb</code></td>
+<td>MySQL Workbench ERD file</td>
+<td><a
+href="https://drive.google.com/file/d/1tv6eUY0n9bjxWdmeRdrdl8C0wonqiQV8/view?usp=sharing">Download</a></td>
+</tr>
+<tr>
+<td><code>ddl_3nf_compliant.sql</code></td>
+<td>Complete DDL for all 15 tables</td>
+<td><a
+href="https://drive.google.com/file/d/17rVkZXMFLmBZjZSol5gJqYn93uvFPDMk/view?usp=sharing">Download</a></td>
+</tr>
+<tr>
+<td><code>dml_3nf_compliant.sql</code></td>
+<td>Complete DML with sample data</td>
+<td><a
+href="https://drive.google.com/file/d/1cgEZmmqGeh2bPhsFCRX6qG7swwi2U-qB/view?usp=sharing">Download</a></td>
+</tr>
+<tr>
+<td><code>queries.sql</code></td>
+<td>All SQL queries (Q1-Q5 + bonus)</td>
+<td><a
+href="https://drive.google.com/file/d/1G70F_S5Fz7vh1nWeagOYXhweJ3Y910TE/view?usp=sharing">Download</a></td>
+</tr>
+<tr>
+<td><code>FINAL_DELIVERABLE.md</code></td>
+<td>This document</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/backend/</code></td>
+<td>Node.js API server source code</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>/frontend/</code></td>
+<td>Vue.js web application source code</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>End of Document</strong></p>
+</body>
+</html>

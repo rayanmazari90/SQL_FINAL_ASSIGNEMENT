@@ -5,7 +5,7 @@
 
 const { promisePool } = require('../config/database');
 
-// List of tables available for browsing
+// List of tables available for browsing (3NF compliant - 15 tables)
 const BROWSABLE_TABLES = [
   'TICKET',
   'TICKET_ITEM',
@@ -18,7 +18,10 @@ const BROWSABLE_TABLES = [
   'ZIPCODE',
   'PAYMENT_TYPE',
   'CARD_TYPE',
-  'CURRENCY'
+  'CURRENCY',
+  'ORDER_TYPE',      // 3NF: Order type lookup
+  'ORDER_STATUS',    // 3NF: Order status lookup
+  'PAYMENT_STATUS'   // 3NF: Payment status lookup
 ];
 
 /**

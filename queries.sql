@@ -92,24 +92,27 @@ ORDER BY SUM(p.AMOUNT) DESC;
 -- ============================================================
 
 SELECT 
-    COUNT(TICKET_ID) AS 'Total Number of Tickets',
-    ROUND(MIN(TOTAL_ORDER), 2) AS 'Minimum Ticket Amount',
-    ROUND(AVG(TOTAL_ORDER), 2) AS 'Average Ticket Amount',
-    ROUND(MAX(TOTAL_ORDER), 2) AS 'Maximum Ticket Amount',
-    ROUND(SUM(TOTAL_ORDER), 2) AS 'Total Revenue'
-FROM TICKET
-WHERE STATUS = 'COMPLETED';
+    COUNT(t.TICKET_ID) AS 'Total Number of Tickets',
+    ROUND(MIN(t.TOTAL_ORDER), 2) AS 'Minimum Ticket Amount',
+    ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Average Ticket Amount',
+    ROUND(MAX(t.TOTAL_ORDER), 2) AS 'Maximum Ticket Amount',
+    ROUND(SUM(t.TOTAL_ORDER), 2) AS 'Total Revenue'
+FROM TICKET t
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED';
 
--- Alternative view: Average per order type
+-- Alternative view: Average per order type (3NF compliant)
 SELECT 
-    ORDER_TYPE AS 'Order Type',
-    COUNT(TICKET_ID) AS 'Number of Orders',
-    ROUND(AVG(TOTAL_ORDER), 2) AS 'Average Ticket Amount',
-    ROUND(SUM(TOTAL_ORDER), 2) AS 'Total Revenue'
-FROM TICKET
-WHERE STATUS = 'COMPLETED'
-GROUP BY ORDER_TYPE
-ORDER BY AVG(TOTAL_ORDER) DESC;
+    ot.ORDER_TYPE_NAME AS 'Order Type',
+    COUNT(t.TICKET_ID) AS 'Number of Orders',
+    ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Average Ticket Amount',
+    ROUND(SUM(t.TOTAL_ORDER), 2) AS 'Total Revenue'
+FROM TICKET t
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+JOIN ORDER_TYPE ot ON t.ORDER_TYPE_ID = ot.ORDER_TYPE_ID
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
+GROUP BY ot.ORDER_TYPE_ID, ot.ORDER_TYPE_NAME
+ORDER BY AVG(t.TOTAL_ORDER) DESC;
 
 
 -- ============================================================
@@ -139,9 +142,10 @@ SELECT
         2
     ) AS 'Profit Margin %'
 FROM TICKET t
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
 JOIN TICKET_ITEM ti ON t.TICKET_ID = ti.TICKET_ID
 JOIN PRICE pr ON ti.PRICE_ID = pr.PRICE_ID
-WHERE t.STATUS = 'COMPLETED'
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
     AND t.TICKET_DATE >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
 GROUP BY 
     DATE_FORMAT(t.TICKET_DATE, '%Y-%m'),
@@ -182,9 +186,10 @@ SELECT
     ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Average Order Value',
     ROUND(SUM(t.TOTAL_ORDER) / COUNT(DISTINCT c.CUSTOMER_ID), 2) AS 'Revenue per Customer'
 FROM TICKET t
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
 JOIN CUSTOMER c ON t.CUSTOMER_ID = c.CUSTOMER_ID
 JOIN ZIPCODE z ON c.ZIPCODE_ID = z.ZIPCODE_ID
-WHERE t.STATUS = 'COMPLETED'
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
 GROUP BY z.ZIPCODE_ID, z.ZIPCODE, z.CITY, z.STATE_CODE
 ORDER BY SUM(t.TOTAL_ORDER) DESC;
 
@@ -216,7 +221,7 @@ ORDER BY SUM(ti.QUANTITY * (pr.SALE_PRICE - pr.COST)) DESC
 LIMIT 10;
 
 
--- Bonus 2: Store Performance Comparison
+-- Bonus 2: Store Performance Comparison (3NF compliant)
 -- Compares revenue and order volume across different stores
 SELECT 
     s.STORE_NAME AS 'Store',
@@ -229,25 +234,27 @@ SELECT
 FROM STORE s
 JOIN ZIPCODE z ON s.ZIPCODE_ID = z.ZIPCODE_ID
 JOIN TICKET t ON s.STORE_ID = t.STORE_ID
-WHERE t.STATUS = 'COMPLETED'
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
 GROUP BY s.STORE_ID, s.STORE_NAME, s.STORE_NUMBER, z.CITY
 ORDER BY SUM(t.TOTAL_ORDER) DESC;
 
 
--- Bonus 3: Peak Hours Analysis (if time data available)
+-- Bonus 3: Peak Hours Analysis (3NF compliant)
 -- Shows which hours of the day generate most revenue
 SELECT 
-    HOUR(TICKET_DATE) AS 'Hour of Day',
-    COUNT(TICKET_ID) AS 'Number of Orders',
-    ROUND(SUM(TOTAL_ORDER), 2) AS 'Total Revenue',
-    ROUND(AVG(TOTAL_ORDER), 2) AS 'Average Order Value'
-FROM TICKET
-WHERE STATUS = 'COMPLETED'
-GROUP BY HOUR(TICKET_DATE)
-ORDER BY HOUR(TICKET_DATE);
+    HOUR(t.TICKET_DATE) AS 'Hour of Day',
+    COUNT(t.TICKET_ID) AS 'Number of Orders',
+    ROUND(SUM(t.TOTAL_ORDER), 2) AS 'Total Revenue',
+    ROUND(AVG(t.TOTAL_ORDER), 2) AS 'Average Order Value'
+FROM TICKET t
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
+GROUP BY HOUR(t.TICKET_DATE)
+ORDER BY HOUR(t.TICKET_DATE);
 
 
--- Bonus 4: Customer Loyalty Analysis
+-- Bonus 4: Customer Loyalty Analysis (3NF compliant)
 -- Identifies repeat customers and their lifetime value
 SELECT 
     c.CUSTOMER_ID,
@@ -260,7 +267,8 @@ SELECT
     MAX(t.TICKET_DATE) AS 'Last Order Date'
 FROM CUSTOMER c
 JOIN TICKET t ON c.CUSTOMER_ID = t.CUSTOMER_ID
-WHERE t.STATUS = 'COMPLETED'
+JOIN ORDER_STATUS os ON t.ORDER_STATUS_ID = os.ORDER_STATUS_ID
+WHERE os.ORDER_STATUS_NAME = 'COMPLETED'
 GROUP BY c.CUSTOMER_ID, c.FIRST_NAME, c.LAST_NAME, c.EMAIL
 HAVING COUNT(DISTINCT t.TICKET_ID) > 5  -- Frequent customers
 ORDER BY SUM(t.TOTAL_ORDER) DESC
